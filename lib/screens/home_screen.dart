@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:quiatchon_mobprog/constants.dart';
 import 'package:quiatchon_mobprog/screens/newsfeed_screen.dart';
 import 'package:quiatchon_mobprog/screens/notification_screen.dart';
+import 'package:quiatchon_mobprog/screens/profile_screen.dart';
 import 'package:quiatchon_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -24,7 +25,11 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: _selectedIndex == 0 ? 'Facebook' : 'Notifications',
+          text: _selectedIndex == 0
+              ? 'Facebook'
+              : _selectedIndex == 1
+                  ? 'Notifications'
+                  : 'Matthew Q. Quiatchon',
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',
@@ -37,6 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -57,6 +63,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Matthew Q. Quiatchon',
           ),
         ],
         selectedItemColor: fbPrimary,
