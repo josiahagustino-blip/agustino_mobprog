@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:quiatchon_mobprog/widgets/notification.dart';
@@ -11,153 +10,100 @@ class NotificationScreen extends StatefulWidget {
 }
 
 class NotificationScreenState extends State<NotificationScreen> {
+  static const List<Map<String, dynamic>> _items = [
+    {
+      'name': 'Bruce Wayne',
+      'description': 'liked your post.',
+      'post': 'Movie marathon',
+      'time': '2m',
+      'image': 'assets/images/brucewayne.jpg',
+      'unread': true,
+    },
+    {
+      'name': 'Lego Batman',
+      'description': 'commented on your post.',
+      'post': 'Movie marathon',
+      'time': '10m',
+      'image': 'assets/images/legobatman.jpg',
+      'unread': true,
+    },
+    {
+      'name': 'Lightning McQueen',
+      'description': 'shared your post.',
+      'post': 'Finished project',
+      'time': '1h',
+      'image': 'assets/images/mcqueen.jpg',
+      'unread': true,
+    },
+    {
+      'name': 'Spider-Man',
+      'description': 'sent you a friend request.',
+      'post': 'Friend request',
+      'time': '3h',
+      'image': 'assets/images/spiderman.png',
+      'unread': false,
+    },
+    {
+      'name': 'Lego Spider-Man',
+      'description': 'liked your photo.',
+      'post': 'Your photo',
+      'time': '5h',
+      'image': 'assets/images/legospiderman.jpg',
+      'unread': false,
+    },
+    {
+      'name': 'Iceman',
+      'description': 'mentioned you in a comment.',
+      'post': 'Gaming night',
+      'time': 'Yesterday',
+      'image': 'assets/images/iceman.jpg',
+      'unread': false,
+    },
+    {
+      'name': 'Superman',
+      'description': 'liked your post.',
+      'post': 'Finished project',
+      'time': 'Yesterday',
+      'image': 'assets/images/superman.jpg',
+      'unread': false,
+    },
+    {
+      'name': 'Superboy',
+      'description': 'commented on your photo.',
+      'post': 'Your photo',
+      'time': '2d',
+      'image': 'assets/images/superboy.jpg',
+      'unread': false,
+    },
+    {
+      'name': 'Red Ranger',
+      'description': 'sent you a friend request.',
+      'post': 'Friend request',
+      'time': '3d',
+      'image': 'assets/images/red ranger.jpg',
+      'unread': false,
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
       width: ScreenUtil().screenWidth,
-      child: ListView(
-        children: [
-          NotificationWidget(
-            description: 'liked your post.',
-            post: 'Your latest post',
-            name: 'Bruce Wayne',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'commented on your post.',
-            post: 'Your latest post',
-            name: 'Lego Batman',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'shared your post.',
-            post: 'Your photo',
-            name: 'Lightning McQueen',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'liked your photo.',
-            post: 'Your photo',
-            name: 'John Doe',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'mentioned you in a comment.',
-            post: 'A recent post',
-            name: 'Jane Doe',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'sent you a friend request.',
-            post: 'Friend request',
-            name: 'Peter Parker',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'liked your post.',
-            post: 'Your latest post',
-            name: 'Tony Stark',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'commented on your photo.',
-            post: 'Your photo',
-            name: 'Steve Rogers',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'shared your post.',
-            post: 'Your latest post',
-            name: 'Natasha Romanoff',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'liked your photo.',
-            post: 'Your photo',
-            name: 'Clark Kent',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'mentioned you in a post.',
-            post: 'A recent post',
-            name: 'Diana Prince',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'sent you a friend request.',
-            post: 'Friend request',
-            name: 'Barry Allen',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'liked your post.',
-            post: 'Your latest post',
-            name: 'Arthur Curry',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'commented on your post.',
-            post: 'Your latest post',
-            name: 'Hal Jordan',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'shared your photo.',
-            post: 'Your photo',
-            name: 'Bruce Banner',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'liked your post.',
-            post: 'Your latest post',
-            name: 'Thor Odinson',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'mentioned you in a comment.',
-            post: 'A recent post',
-            name: 'Wanda Maximoff',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'sent you a friend request.',
-            post: 'Friend request',
-            name: 'Sam Wilson',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'commented on your photo.',
-            post: 'Your photo',
-            name: 'Bucky Barnes',
-          ),
-          Divider(),
-
-          NotificationWidget(
-            description: 'liked your post.',
-            post: 'Your latest post',
-            name: 'Stephen Strange',
-          ),
-          Divider(),
-        ],
+      child: ListView.separated(
+        itemCount: _items.length,
+        separatorBuilder: (context, index) => const Divider(height: 1),
+        itemBuilder: (context, index) {
+          final item = _items[index];
+          return NotificationWidget(
+            name: item['name'] as String,
+            description: item['description'] as String,
+            post: item['post'] as String,
+            time: item['time'] as String,
+            avatarImage: item['image'] as String,
+            isUnread: item['unread'] as bool,
+          );
+        },
       ),
     );
   }

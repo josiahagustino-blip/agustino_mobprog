@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ? 'Facebook'
               : _selectedIndex == 1
                   ? 'Notifications'
-                  : 'Matthew Q. Quiatchon',
+                  : 'Josiah Caleb Agustino',
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',

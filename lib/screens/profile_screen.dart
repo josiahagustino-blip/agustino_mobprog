@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:quiatchon_mobprog/constants.dart';
@@ -15,6 +14,10 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  static const String _coverImage = 'assets/images/batman.jpg';
+  static const String _profileImage = 'assets/images/brucewayne.jpg';
+  static const String _userName = 'Josiah Caleb Agustino';
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -33,9 +36,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     decoration: BoxDecoration(
                       color: Colors.grey[300],
                       image: const DecorationImage(
-                        image: AssetImage(
-                          'assets/images/cover.jpg',
-                        ),
+                        image: AssetImage(_coverImage),
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -48,9 +49,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         CircleAvatar(
                           radius: ScreenUtil().setWidth(50),
-                          backgroundImage: AssetImage(
-                            'assets/images/pfpp.jpg',
-                          ),
+                          backgroundImage: const AssetImage(_profileImage),
                         ),
                         Positioned(
                           bottom: 0,
@@ -79,7 +78,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: 'Matthew Q. Quiatchon',
+                      text: _userName,
                       fontSize: ScreenUtil().setSp(15),
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
@@ -188,25 +187,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Column(
       children: [
         PostCard(
-          userName: 'Matthew Q. Quiatchon',
-          postContent: 'Enjoying my free time watching movies.',
-          date: 'Today at 10:30 AM',
-          numOfLikes: 1200,
-          avatarImage: 'assets/images/pfpp.jpg',
+          userName: _userName,
+          postContent: 'Movie marathon tonight. Batman first, of course.',
+          date: 'Today at 9:15 PM',
+          numOfLikes: 1500,
+          avatarImage: _profileImage,
         ),
         PostCard(
-          userName: 'Matthew Q. Quiatchon',
-          postContent: 'Playing games and having fun.',
-          date: 'Yesterday at 3:45 PM',
-          numOfLikes: 850,
-          avatarImage: 'assets/images/pfpp.jpg',
+          userName: _userName,
+          postContent: 'Finally finished my project. Time to rest.',
+          date: 'Yesterday at 5:20 PM',
+          numOfLikes: 920,
+          avatarImage: _profileImage,
         ),
         PostCard(
-          userName: 'Matthew Q. Quiatchon',
-          postContent: 'Taking a break from school and enjoying my hobbies.',
-          date: '2 days ago at 1:15 PM',
-          numOfLikes: 500,
-          avatarImage: 'assets/images/pfpp.jpg',
+          userName: _userName,
+          postContent: 'Gaming with the squad later. Who is joining?',
+          date: '2 days ago at 8:40 PM',
+          numOfLikes: 610,
+          avatarImage: _profileImage,
         ),
       ],
     );
